@@ -35,6 +35,15 @@ function cambiarClave() {
   Logger.log('Clave cambiada. Copia el código nuevo de la hoja Conexión (B5) en la app y la clave en el atajo.');
 }
 
+// Al pegar la URL en Conexión!B4 se arma solo el código de B5
+function onEdit(e) {
+  try {
+    const r = e && e.range;
+    if (!r || r.getSheet().getName() !== HOJA_CONEXION || r.getA1Notation() !== 'B4') return;
+    escribirConexion_(r.getSheet().getParent());
+  } catch (err) {}
+}
+
 function doGet() {
   return ContentService.createTextOutput('Mis Créditos: conexión activa ✓');
 }
@@ -252,7 +261,8 @@ function escribirConexion_(ss) {
   h.getRange('A3:A5').setValues([['Clave secreta'], ['URL de la aplicación web (pégala aquí)'], ['Código para la app (cópialo)']]).setFontWeight('bold');
   h.getRange('B3').setValue("'" + clave);
   if (url) h.getRange('B4').setValue("'" + url);
-  h.getRange('B5').setFormula('=IF(B4="","← Primero pega la URL en B4","MC1|"&B4&"|"&B3)');
+  // Se escribe como texto (no fórmula) para que funcione con la hoja en cualquier idioma
+  h.getRange('B5').setValue(url ? "'MC1|" + url + '|' + clave : '← Primero pega la URL en B4');
   h.getRange('A7').setValue('No compartas esta hoja. Si crees que alguien vio la clave, ejecuta cambiarClave en Extensiones → Apps Script.');
   h.setColumnWidth(1, 300);
   h.setColumnWidth(2, 520);
