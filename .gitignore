@@ -1,0 +1,8 @@
+# Nunca subir respaldos ni datos personales
+respaldo*.json
+datos*.json
+*backup*.json
+*.bak
+.env
+.DS_Store
+Thumbs.db
