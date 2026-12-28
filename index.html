@@ -186,7 +186,10 @@
     color: var(--ink-soft);
     font-size: 11px;
     font-weight: 600;
+    white-space: nowrap;
   }
+  #hdr-sync { display: inline-flex; align-items: center; }
+  #hdr-sync:empty { display: none; }
   .header-actions {
     display: flex;
     align-items: center;
@@ -1204,7 +1207,7 @@
         <div class="avatar-circle" id="hdr-avatar">$</div>
         <div class="greeting-wrap">
           <h1 class="title" id="hdr-title">Mis Créditos</h1>
-          <div class="cop-pill"><span id="hdr-moneda">COP</span> · <span id="hdr-sub">Hoy</span><span id="hdr-sync"></span></div>
+          <div class="cop-pill"><span id="hdr-sub">Hoy</span><span id="hdr-sync"></span></div>
         </div>
       </div>
       <div class="header-actions">
@@ -3284,7 +3287,7 @@ function pintarEstadoSync(){
   const el = document.getElementById('hdr-sync');
   if(!el) return;
   if(!sheetConectado()){ el.innerHTML = ''; return; }
-  el.innerHTML = ` · <span class="sync-dot ${sheetEstado.estado || ''}" title="${escapeHtml(sheetEstado.msg || '')}"></span>`;
+  el.innerHTML = `<span class="sync-dot ${sheetEstado.estado || ''}" title="${escapeHtml(sheetEstado.msg || '')}"></span>`;
 }
 
 function programarRespaldo(){
